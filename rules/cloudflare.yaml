@@ -1,0 +1,17 @@
+payload:
+  # 域名规则 - 让 cloudflared 的连接域名直连
+  - DOMAIN-SUFFIX,cfargotunnel.com
+  - DOMAIN-SUFFIX,trycloudflare.com
+  - DOMAIN-SUFFIX,cloudflare.com
+  - DOMAIN-SUFFIX,cloudflare.net
+  - DOMAIN-SUFFIX,cloudflareinsights.com
+
+  # IP-CIDR 规则 - 覆盖 Cloudflare 主要 edge / tunnel 出站 IP 段（基于官方列表，2026 年最新参考）
+  # 注意：Cloudflare IP 范围较大，这里选最常见的 / Tunnel 常用段；no-resolve 防止 DNS 污染
+  - IP-CIDR,198.41.128.0/17,no-resolve          # 包含 198.41.192.0/18 等
+  - IP-CIDR,104.16.0.0/12,no-resolve            # 大段，覆盖很多
+  - IP-CIDR,162.158.0.0/15,no-resolve
+  - IP-CIDR,172.64.0.0/13,no-resolve            # 常见 edge IP
+  - IP-CIDR,173.245.48.0/20,no-resolve
+  - IP-CIDR,188.114.96.0/20,no-resolve
+  # 如果你想更全面，可以加官方完整列表的更多段（见下面说明）
